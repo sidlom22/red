@@ -1,0 +1,233 @@
+[
+    {
+        "id": "53956b580f594976",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "8387bb1892f08008",
+        "type": "mqtt in",
+        "z": "53956b580f594976",
+        "name": "",
+        "topic": "test/scd41",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "c4084a9d65ca6a0a",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 460,
+        "y": 460,
+        "wires": [
+            [
+                "5bab52809a4949d0",
+                "c38c294d373d2a7a"
+            ]
+        ]
+    },
+    {
+        "id": "5bab52809a4949d0",
+        "type": "json",
+        "z": "53956b580f594976",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 670,
+        "y": 460,
+        "wires": [
+            [
+                "9531317e1468f683"
+            ]
+        ]
+    },
+    {
+        "id": "9531317e1468f683",
+        "type": "function",
+        "z": "53956b580f594976",
+        "name": "Rozdělit data",
+        "func": "let teplota = parseFloat(msg.payload.temperature).toFixed(2);\nlet vlhkost = parseFloat(msg.payload.humidity).toFixed(2);\nlet co2 = parseFloat(msg.payload.co2).toFixed(2);\n\nreturn [\n    { payload: teplota },\n    { payload: vlhkost },\n    { payload: co2 }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 460,
+        "wires": [
+            [
+                "46eaa01d0b33f827"
+            ],
+            [
+                "673358cb147a0f4e"
+            ],
+            [
+                "6263c970bee261c3"
+            ]
+        ]
+    },
+    {
+        "id": "46eaa01d0b33f827",
+        "type": "ui_gauge",
+        "z": "53956b580f594976",
+        "name": "",
+        "group": "1134db542c205fa4",
+        "order": 1,
+        "width": 4,
+        "height": 2,
+        "gtype": "gage",
+        "title": "Teplota",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": "10",
+        "max": "40",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1060,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "673358cb147a0f4e",
+        "type": "ui_gauge",
+        "z": "53956b580f594976",
+        "name": "",
+        "group": "1134db542c205fa4",
+        "order": 2,
+        "width": 4,
+        "height": 2,
+        "gtype": "gage",
+        "title": "Vlhkost",
+        "label": "%",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1060,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "6263c970bee261c3",
+        "type": "ui_gauge",
+        "z": "53956b580f594976",
+        "name": "",
+        "group": "1134db542c205fa4",
+        "order": 3,
+        "width": 4,
+        "height": 2,
+        "gtype": "gage",
+        "title": "CO₂",
+        "label": "ppm",
+        "format": "{{value}}",
+        "min": "400",
+        "max": "2000",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1050,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "c38c294d373d2a7a",
+        "type": "debug",
+        "z": "53956b580f594976",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "c4084a9d65ca6a0a",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "89.221.223.46",
+        "port": "21883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "1134db542c205fa4",
+        "type": "ui_group",
+        "name": "Měření",
+        "tab": "e4d75e730f38758b",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e4d75e730f38758b",
+        "type": "ui_tab",
+        "name": "Učebna",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "255cd56e85ef74bd",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
